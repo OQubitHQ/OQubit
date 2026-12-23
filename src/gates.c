@@ -16,6 +16,10 @@ Gate *CH = NULL;
 Gate *SWAP = NULL;
 Gate *TOFFOLI = NULL;
 Gate *CSWAP = NULL;
+Gate *S=NULL;
+Gate *T=NULL;
+Gate *S_DAGGER=NULL;
+Gate *T_DAGGER=NULL;
 static Gate *gate_create(const char *name,size_t controls,size_t targets){
     if (controls > SIZE_MAX - targets)return NULL;
     size_t qubits = controls + targets;
@@ -111,6 +115,22 @@ bool gates_init(void){
     if (!set(CSWAP, 5, 6, 1)) goto fail;
     if (!set(CSWAP, 6, 5, 1)) goto fail;
     if (!set(CSWAP, 7, 7, 1)) goto fail;
+    S = gate_create("S", 0, 1);
+    if (!S) goto fail;
+    if (!set(S, 0, 0, 1)) goto fail;
+    if (!set(S, 1, 1, I)) goto fail;
+    S_DAGGER = gate_create("S_DAGGER", 0, 1);
+    if (!S_DAGGER) goto fail;
+    if (!set(S_DAGGER, 0, 0, 1)) goto fail;
+    if (!set(S_DAGGER, 1, 1, -I)) goto fail;
+    T = gate_create("T", 0, 1);
+    if (!T) goto fail;
+    if (!set(T, 0, 0, 1)) goto fail;
+    if (!set(T, 1, 1, ((1.0+I)/sqrt(2.0)))) goto fail;
+    T_DAGGER = gate_create("T_DAGGER", 0, 1);
+    if (!T_DAGGER) goto fail;
+    if (!set(T_DAGGER, 0, 0, 1)) goto fail;
+    if (!set(T_DAGGER, 1, 1, ((1.0-I)/sqrt(2.0)))) goto fail;
     return true;
 fail:
     gates_free();
@@ -129,6 +149,22 @@ void gates_free(void){
     gate_destroy(&SWAP);
     gate_destroy(&TOFFOLI);
     gate_destroy(&CSWAP);
+    gate_destroy(&S);
+    gate_destroy(&S_DAGGER);
+    gate_destroy(&T);
+    gate_destroy(&T_DAGGER);
+}
+Qubit *apply_rk(const Qubit *q,size_t k){
+    if (k == 0 || q == NULL) return NULL;
+double theta = (2.0 * M_PI) / pow(2.0, k);
+    double complex phase = cos(theta) + I * sin(theta);
+    double complex alpha = qubit_alpha_real(q)+I*qubit_beta_imag(q);
+    double complex beta  = qubit_beta_real(q)+I*qubit_beta_imag(q);
+    Qubit *result = malloc(sizeof(Qubit));
+if (result == NULL) return NULL;
+result->alpha = alpha;
+result->beta = beta * phase;
+return result;
 }
 Qubit *apply_single_gate(Gate *gate, Qubit *qubit){
     if (!gate || !qubit || !gate->m)return NULL;

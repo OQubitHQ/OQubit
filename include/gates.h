@@ -39,9 +39,15 @@ extern Gate *CH;
 extern Gate *SWAP;
 extern Gate *TOFFOLI;
 extern Gate *CSWAP;
+
+extern Gate *S;
+extern Gate *T;
+extern Gate *S_DAGGER;
+extern Gate *T_DAGGER;
 bool gates_init(void);
 void gates_free(void);
 Qubit *apply_single_gate(Gate *gate, Qubit *qubit);
+Qubit *apply_rk(const Qubit *q,size_t k);
 StateVector *apply_multi_gates(Gate *gate,StateVector *sv,QubitIndices controls,QubitIndices targets);
 #ifdef __cplusplus
 }
