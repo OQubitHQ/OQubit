@@ -157,9 +157,9 @@ void gates_free(void){
 Qubit *apply_rk(const Qubit *q,size_t k){
     if (k == 0 || q == NULL) return NULL;
 double theta = (2.0 * M_PI) / pow(2.0, k);
-    double complex phase = cos(theta) + I * sin(theta);
-    double complex alpha = qubit_alpha_real(q)+I*qubit_beta_imag(q);
-    double complex beta  = qubit_beta_real(q)+I*qubit_beta_imag(q);
+    oq_complex phase = cos(theta) + I * sin(theta);
+    oq_complex alpha = qubit_alpha_real(q)+I*qubit_beta_imag(q);
+    oq_complex beta  = qubit_beta_real(q)+I*qubit_beta_imag(q);
     Qubit *result = malloc(sizeof(Qubit));
 if (result == NULL) return NULL;
 result->alpha = alpha;
