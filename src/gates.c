@@ -1,6 +1,7 @@
 #include<stdio.h>
 #include<stdlib.h>
 #include<stdint.h>
+#include <constants.h>
 #include<math.h>
 #include<complex.h>
 #include<gates.h>
@@ -156,7 +157,7 @@ void gates_free(void){
 }
 Qubit *apply_rk(const Qubit *q,size_t k){
     if (k == 0 || q == NULL) return NULL;
-double theta = (2.0 * M_PI) / pow(2.0, k);
+double theta = (2.0 * OQ_PI) / pow(2.0, k);
     oq_complex phase = cos(theta) + I * sin(theta);
     oq_complex alpha = qubit_alpha_real(q)+I*qubit_beta_imag(q);
     oq_complex beta  = qubit_beta_real(q)+I*qubit_beta_imag(q);
