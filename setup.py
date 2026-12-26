@@ -10,14 +10,18 @@ class OQubitBuildExt(build_ext):
 extension = Extension(
     name="oqubit",
     sources=[
-        "bindings/Python/module.c",
+        "OQubit-Bindings/Python/module.c",
         "src/gates.c",
         "src/matrix.c",
         "src/probabilities.c",
         "src/qubit.c",
         "src/statevector.c",
         "src/measure.c",
-        "src/algorithm.c"
+        "src/algorithm.c",
+        "src/density_matrix.c",
+        "src/noise.c",
+        "src/partial_trace.c",
+        "src/quantum_channel.c",
     ],
     include_dirs=["include"],
 )

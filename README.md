@@ -7,13 +7,13 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/priyamghosh2009/OQubit">
+  <a href="https://github.com/OQubitHQOQubit">
     <img src="https://img.shields.io/badge/GitHub-OQubit-black?logo=github" alt="GitHub Repository">
   </a>
   <a href="https://github.com/priyamghosh2009/OQubit/blob/main/LICENSE">
     <img src="https://img.shields.io/badge/License-MIT-green.svg" alt="MIT License">
   </a>
-  <img src="https://img.shields.io/badge/Version-0.4.0-blue.svg" alt="Version">
+  <img src="https://img.shields.io/badge/Version-0.5.0-blue.svg" alt="Version">
   <img src="https://img.shields.io/badge/Core-C-blue.svg?logo=c" alt="C">
   <img src="https://img.shields.io/badge/C++-Bindings-blue.svg?logo=cplusplus" alt="C++">
   <img src="https://img.shields.io/badge/Python-C%20API-yellow.svg?logo=python" alt="Python">

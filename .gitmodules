@@ -1,0 +1,6 @@
+[submodule "OQubit-Bindings"]
+	path = OQubit-Bindings
+	url = https://github.com/OQubitHQ/OQubit-Bindings/
+[submodule "OQubit-Examples"]
+	path = OQubit-Examples
+	url = https://github.com/OQubitHQ/OQubit-Examples/
