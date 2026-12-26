@@ -15,3 +15,5 @@ NOT_TO_BE_GIT
 .pytest_cache/
 *.whl
 .env
+*.log
+*.dylib
