@@ -4,3 +4,6 @@
 [submodule "OQubit-Examples"]
 	path = OQubit-Examples
 	url = https://github.com/OQubitHQ/OQubit-Examples/
+[submodule "OQubit-documentation"]
+	path = OQubit-documentation
+	url = https://github.com/OQubitHQ/OQubit-documentation

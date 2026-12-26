@@ -7,7 +7,7 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/OQubitHQOQubit">
+  <a href="https://github.com/OQubitHQ/OQubit">
     <img src="https://img.shields.io/badge/GitHub-OQubit-black?logo=github" alt="GitHub Repository">
   </a>
   <a href="https://github.com/priyamghosh2009/OQubit/blob/main/LICENSE">
@@ -77,7 +77,7 @@ OQubit focuses on:
 ### Clone the Repository
 
 ```bash
-git clone https://github.com/priyamghosh2009/OQubit.git
+git clone https://github.com/OQubitHQ/OQubit.git
 cd OQubit
 ```
 
@@ -103,9 +103,7 @@ python -m pip install -e .
 
 OQubit includes examples and educational resources to help developers understand and use the library.
 
-- **C Examples:** Explore native C implementations in [examples/C](examples/C/).
-- **C++ Examples:** Explore C++ API usage in [examples/C++](examples/C++/).
-- **Python Notebooks:** Explore Python demonstrations in [examples/Python Notebook](<examples/Python Notebook>).
+- **Examples:** Explore native C implementations in [Examples](https://github.com/OQubitHQ/OQubit-Examples/).
 - **API Reference:** Refer to the public C headers and language-specific interfaces.
 
 ## Supported Platforms
